@@ -21,13 +21,18 @@ STORIES = 6
 
 def _compile(card: dict) -> dict:
     return {
-        "ctx": re.compile(card["kontekst"], re.IGNORECASE),
+        # «kontekst_også» er valgfri: da må saken treffe begge mønstrene (f.eks. sted i nord og sikkerhet)
+        "ctx": [re.compile(card[k], re.IGNORECASE) for k in ("kontekst", "kontekst_også") if card.get(k)],
         "ind": {(s["id"], i["navn"]): re.compile(i["mønster"], re.IGNORECASE)
                 for s in card["scenarier"] for i in s["indikatorer"]},
     }
 
 
 PATTERNS = {c["id"]: _compile(c) for c in CONFIG["kort"]}
+
+
+def _in_ctx(pat: dict, a: dict) -> bool:
+    return all(rx.search(a["tekst"]) for rx in pat["ctx"])
 
 
 def _articles(since: float) -> list[dict]:
@@ -63,8 +68,8 @@ def summary() -> dict:
     cards = []
     for card in CONFIG["kort"]:
         pat = PATTERNS[card["id"]]
-        ctx_recent = [a for a in recent if pat["ctx"].search(a["tekst"])]
-        ctx_base = [a for a in base if pat["ctx"].search(a["tekst"])]
+        ctx_recent = [a for a in recent if _in_ctx(pat, a)]
+        ctx_base = [a for a in base if _in_ctx(pat, a)]
         scen = []
         for s in card["scenarier"]:
             hits_all: dict[str, dict] = {}

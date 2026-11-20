@@ -4,6 +4,71 @@
   "grunnlag_dager": 28,
   "kort": [
     {
+      "id": "nordomradene",
+      "tittel": "Nordområdene og Russland",
+      "spørsmål": "Går forholdet til Russland i nord mot samarbeid, gråsone eller konfrontasjon?",
+      "kontekst": "nordområd|svalbard|longyearbyen|barentshav|finnmark|kirkenes|storskog|vardø|varanger|kolahalvøy|murmansk|nordflåte|arktis|arktisk|nord-norge|nordkalott|norskekysten|norsk luftrom|norsk farvann",
+      "kontekst_også": "russland|russisk|russer|sikkerhetspolitikk|nasjonal sikkerhet|forsvaret|militær|totalberedskap|grensen|sabotasje|sjøkabel|spion|nato|etterretning|ubåt|gruvekjøp|gruvesalg",
+      "paralleller": [
+        {
+          "navn": "Gråsoneavtalen, 1978",
+          "tekst": "En midlertidig fiskeriordning i det omstridte havområdet. Den ble fornyet hvert år og varte i over 30 år, uten at grensen var avklart.",
+          "peker_mot": "B",
+          "kilde": {"navn": "Store norske leksikon", "lenke": "https://snl.no/Gr%C3%A5soneavtalen"}
+        },
+        {
+          "navn": "«Elektron»-saken, 2005",
+          "tekst": "En russisk tråler stakk av fra Kystvakten ved Svalbard med to norske inspektører om bord. Saken ble løst uten at noen konflikt trappet opp.",
+          "peker_mot": "B",
+          "kilde": {"navn": "Wikipedia", "lenke": "https://no.wikipedia.org/wiki/%C2%ABElektron%C2%BB-saken"}
+        },
+        {
+          "navn": "Delelinjeavtalen, 2010",
+          "tekst": "Etter rundt 40 år med forhandlinger ble Norge og Russland enige om grensen i Barentshavet. Avtalen ble sett som en stor diplomatisk seier.",
+          "peker_mot": "A",
+          "kilde": {"navn": "Store norske leksikon", "lenke": "https://snl.no/Delelinjeavtalen_i_Barentshavet"}
+        },
+        {
+          "navn": "Barentssamarbeidet, 1993–2023",
+          "tekst": "Kirkeneserklæringen skulle sikre fred og stabilitet i nord. Etter invasjonen av Ukraina ble Russland suspendert, og i 2023 trakk landet seg ut.",
+          "peker_mot": "A → C",
+          "kilde": {"navn": "Store norske leksikon", "lenke": "https://snl.no/Barentssamarbeidet"}
+        }
+      ],
+      "scenarier": [
+        {
+          "id": "A", "navn": "Praktisk samarbeid",
+          "tekst": "Norge og Russland holder kontakten der begge tjener på det: fiskeri, redning til sjøs og grensen. Det betyr ikke at forholdet er godt, bare at det fungerer.",
+          "indikatorer": [
+            {"navn": "Fiskeriavtaler", "mønster": "fiskerikommisjon|kvoteavtale|fiskeriavtale|torskekvote|kvoteforhandling"},
+            {"navn": "Redning og beredskap", "mønster": "redningssamarbeid|søk og redning|redningsaksjon|hovedredningssentral"},
+            {"navn": "Dialog og avtaler", "mønster": "(avtale|samtale|dialog|møte)\\w* med russland|norsk-russisk samarbeid|grenseoverenskomst|grensekommisær"}
+          ]
+        },
+        {
+          "id": "B", "navn": "Gråsone",
+          "tekst": "Ingen åpen konflikt, men stadig flere hendelser som er vanskelige å bevise eller svare på: sabotasje, forstyrrelser og overvåking.",
+          "indikatorer": [
+            {"navn": "Kabler og infrastruktur", "mønster": "sjøkabel|undersjøisk kabel|kabelbrudd|kabelskade|fiberkabel|sabotasje"},
+            {"navn": "GPS-forstyrrelser", "mønster": "gps-forstyrr|gps-støy|jamming|støysending|gps-signal"},
+            {"navn": "Droner og overvåking", "mønster": "drone(r)? over|droneobservasjon|spion|etterretningsskip|overvåk"},
+            {"navn": "Skyggeflåte", "mønster": "skyggeflåte"},
+            {"navn": "Strategiske oppkjøp", "mønster": "gruvekjøp|gruvesalg|oppkjøp|eiendomskjøp|kjøper eiendom"}
+          ]
+        },
+        {
+          "id": "C", "navn": "Konfrontasjon",
+          "tekst": "Mer militær aktivitet og hardere linjer på begge sider: krenkelser, øvelser tett på grensen og diplomatiske brudd.",
+          "indikatorer": [
+            {"navn": "Krenkelser", "mønster": "krenk|luftromskrenkelse|inn i norsk luftrom"},
+            {"navn": "Militær aktivitet", "mønster": "nordflåte|ubåt|bombefly|militærøvelse|øvelse nær|avskjær|kampfly"},
+            {"navn": "Diplomatiske brudd", "mønster": "utvis\\w*|persona non grata|innreiseforbud|stenger grensen|grensen stenges"},
+            {"navn": "Svalbard-strid", "mønster": "svalbardtraktat|svalbard-traktat|suverenitet over svalbard"}
+          ]
+        }
+      ]
+    },
+    {
       "id": "ukraina",
       "tittel": "Krigen i Ukraina",
       "spørsmål": "Går krigen mot en slutt, en frossen konflikt eller en opptrapping?",
